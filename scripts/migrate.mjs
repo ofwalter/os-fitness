@@ -1,6 +1,9 @@
 // Runs before every build. Safe to repeat: it only creates what is missing.
 import { neon } from "@neondatabase/serverless";
 
+if (process.env.VERCEL && !process.env.APP_PASSPHRASE) {
+  throw new Error("APP_PASSPHRASE is missing. Add it in Vercel under Settings > Environment Variables, then redeploy.");
+}
 if (!process.env.DATABASE_URL) {
   if (process.env.VERCEL) throw new Error("DATABASE_URL is missing. Connect a Neon database to this Vercel project, then redeploy.");
   console.log("No DATABASE_URL, skipping database setup.");
